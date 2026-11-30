@@ -13,7 +13,8 @@
 <label>Modo<select id="mode"><option value="solo">Todos contra todos</option><option value="teams">Por equipos</option></select></label>
 <label><input id="bots" type="checkbox"> Rellenar con bots</label></div>
 <div id="teams"></div><button id="swap">Cambiar de equipo</button><button id="start">Iniciar partida</button><p id="rule"></p></section>
-<p id="status" role="status" aria-live="polite"></p></main><section id="arena" hidden><canvas id="world"></canvas><div id="hud"></div><canvas id="radar" width="140" height="140"></canvas><output id="progress" hidden></output><div id="cross">＋</div><div id="dock"></div><div id="watch"></div><button id="back">Salir al vestíbulo</button><div id="hint"></div></section>
+<p id="status" role="status" aria-live="polite"></p></main><section id="arena" hidden><canvas id="world"></canvas><aside id="deployment" hidden aria-live="polite"><strong id="deploy-title"></strong><b id="deploy-count"></b><span id="deploy-note"></span></aside><div id="hud"></div><canvas id="radar" width="140" height="140"></canvas><output id="progress" hidden></output><div id="cross">＋</div><div id="dock"></div><div id="watch"></div><button id="back">Salir al vestíbulo</button><div id="hint"></div></section>
 <script defer src="./vendor/peer.js"></script>
-<script type="module" src="./js/game.bundle.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+<script type="module" src="./js/main.js"></script>
 </html>
