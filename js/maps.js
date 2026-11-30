@@ -1,7 +1,17 @@
 export function district(name){
  let seed={Bosa:312,Chapinero:85,Usme:713}[name];const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const blocks=[],ornaments=[],loot=[];
- const height=(x,z)=>name==='Usme'?5*Math.sin(x*.018)*Math.cos(z*.017):0;
+ const raw=(x,z)=>{
+   if(name==='Bosa')return 5*Math.sin(x*.017)+3*Math.cos((x+z)*.034);
+   if(name==='Chapinero')return 11*Math.sin((x+z)*.014)+8*Math.cos(z*.021)+13*Math.exp(-((x-70)**2+(z+105)**2)/8000);
+   return 17*Math.sin(x*.016)*Math.cos(z*.013)+8*Math.sin((x-z)*.029)+16*Math.exp(-((x+115)**2+(z-60)**2)/6200);
+ };
+ // Each building sits on a level terrace blended into the surrounding hillside.
+ const height=(x,z)=>{
+   const cx=Math.round((x-19)/70)*70+19,cz=Math.round((z-20)/70)*70+20;
+   const t=Math.max(0,Math.min(1,(Math.max(Math.abs(x-cx),Math.abs(z-cz))-15)/14));
+   return raw(cx,cz)+(raw(x,z)-raw(cx,cz))*t*t*(3-2*t);
+ };
  const box=(x,y,z,w,h,d,mat)=>blocks.push({x,y,z,w,h,d,mat});
  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
   const x=i*70+14+rnd()*10,z=j*70+16+rnd()*8,y=height(x,z),w=name==='Chapinero'?16:12,d=12,mat=name==='Bosa'?'brick':name==='Usme'?'stone':'white';
@@ -26,6 +36,7 @@ export function district(name){
   }
   if(name!=='Chapinero')for(let k=0;k<4;k++)box(x-11+k*1.5,y+.55,z-13,1.52,1.1+rnd()*1.4,.7,mat);
   if(name==='Usme')box(x-2,y+7.32,z-1,7,.15,6,'zinc');
+  loot.push({x,y:height(x,z-8)+.45,z:z-8,type:Math.floor(rnd()*8)});
   loot.push({x:x-8,y:height(x-8,z-7)+.5,z:z-7,type:Math.floor(rnd()*12)});
  }
  // Índice local para movimiento, proyectiles y selección del suelo.
