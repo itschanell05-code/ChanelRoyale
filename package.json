@@ -1,0 +1,1 @@
+{"name":"chanelroyale","private":true,"type":"module","scripts":{"build":"esbuild js/main.js --bundle --format=esm --minify --outfile=js/game.bundle.js"},"dependencies":{"three":"0.170.0"},"devDependencies":{"esbuild":"0.25.12"}}

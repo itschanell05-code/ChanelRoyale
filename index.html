@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChanelRoyale · Sala de espera</title>
+<link rel="stylesheet" href="./css/style.css">
+<header><b>Chanel<i>Royale</i></b><span id="link">Fuera de sala</span></header>
+<main><section class="garage"><aside><h2>Personajes</h2><div id="choices"></div></aside>
+<article><small>BOGOTÁ · DISTRITO ROYALE</small><h1 id="hero"></h1><div id="portrait"></div><p id="ability"></p></article>
+<section class="panel"><h2>Tu equipamiento</h2><label>Apodo<input id="nick" maxlength="22" autocomplete="nickname"></label><label>Habilidad adicional<select id="extra"></select></label>
+<div class="practice"><select id="practice-map" aria-label="Mapa de práctica"><option>Bosa</option><option>Chapinero</option><option>Usme</option></select><select id="practice-mode" aria-label="Modo de práctica"><option value="solo">Solo</option><option value="teams">Equipos</option></select></div><button id="practice">Practicar con bots</button><button id="create">Crear sala</button><form id="join"><label>Código de invitación<input id="invite" required maxlength="6" minlength="6" autocapitalize="characters"></label><button>Unirse a sala</button></form></section></section>
+<section id="room" hidden><div class="row"><h2>Sala <output id="code"></output></h2><span id="count"></span><button id="leave">Salir</button></div>
+<div class="row"><label>Mapa<select id="map"><option>Bosa</option><option>Chapinero</option><option>Usme</option></select></label>
+<label>Modo<select id="mode"><option value="solo">Todos contra todos</option><option value="teams">Por equipos</option></select></label>
+<label><input id="bots" type="checkbox"> Rellenar con bots</label></div>
+<div id="teams"></div><button id="swap">Cambiar de equipo</button><button id="start">Iniciar partida</button><p id="rule"></p></section>
+<p id="status" role="status" aria-live="polite"></p></main><section id="arena" hidden><canvas id="world"></canvas><div id="hud"></div><canvas id="radar" width="140" height="140"></canvas><output id="progress" hidden></output><div id="cross">＋</div><div id="dock"></div><div id="watch"></div><button id="back">Salir al vestíbulo</button><div id="hint"></div></section>
+<script defer src="./vendor/peer.js"></script>
+<script type="module" src="./js/game.bundle.js"></script>
+</html>
